@@ -1,0 +1,6 @@
+ultralytics>=1.0.0    # usa la versión compatible con YOLO11; puedes fijar versión exacta
+torch>=1.13.0
+torchvision
+tqdm
+gcsfs                # si vas a leer datos direct desde GCS con fsspec
+# cualquier otra dependencia (albumentations, opencv-python, etc.)
