@@ -56,3 +56,9 @@ def upload_to_gcs(local_path, gcs_path):
         with fs.open(gcs_path, 'wb') as fdst:
             fdst.write(fsrc.read())
     print(f"✅ Archivo subido correctamente a {gcs_path}")
+
+
+
+
+
+

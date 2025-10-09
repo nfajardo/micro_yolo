@@ -1,0 +1,56 @@
+
+Usage:
+
+
+Construir y subir la imagen a Artifact Registry
+
+Habilita Artifact Registry y crea un repositorio Docker (ejemplo us-central1):
+
+
+gcloud artifacts repositories create my-ml-repo \
+    --repository-format=docker \
+    --location=us-central1 \
+    --description="Repo para contenedores de training"
+
+
+Autentica y construye/sube (ejemplo):
+PROJECT_ID=mi-proyecto
+REGION=us-central1
+REPO=my-ml-repo
+IMAGE_NAME=yolov11-train
+TAG=v1
+
+gcloud builds submit --tag ${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/${IMAGE_NAME}:${TAG} .
+
+
+Lanzar un job de entrenamiento en Vertex (gcloud)
+Ejemplo con gcloud (GPU T4; ajusta machine-type y accelerator):
+gcloud ai custom-jobs create \
+  --region=us-central1 \
+  --display-name=yolov11-train-job \
+  --worker-pool-spec=machine-type=n1-standard-16,replica-count=1,container-image-uri=us-central1-docker.pkg.dev/${PROJECT_ID}/${REPO}/${IMAGE_NAME}:${TAG},accelerator-type=nvidia-tesla-t4,accelerator-count=1
+
+
+
+
+MIT License
+
+Copyright (c) 2025 Nelson Fajardo Belmonte
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
